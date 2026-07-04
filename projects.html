@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Projects | Dammy King</title>
+    <style>
+        /* Base Setup & Colors */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fafafa;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Header Layout */
+        .project-header {
+            text-align: center;
+            padding: 60px 5% 30px 5%;
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+        }
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Main Grid Wrapper */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+        }
+
+        /* Admin Form Panel Card */
+        .upload-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #00b09b;
+            height: fit-content;
+        }
+        .upload-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .form-group input[type="text"], 
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* Project Showcase Grid Layout */
+        .showcase-area h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-details {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .project-details h3 {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .btn-delete {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .btn-delete:hover {
+            background-color: #e60000;
+        }
+
+        .no-projects {
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Bottom Back Button Link */
+        .back-home {
+            display: block;
+            text-align: center;
+            margin: 40px auto;
+            color: #00b09b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <header class="project-header">
+        <h1>Project Studio</h1>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-container">
+        
+        <!-- Left Side: Upload Control Center -->
+        <section class="upload-card">
+            <h2>Add New Project</h2>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="projectTitle">Project Title</label>
+                    <input type="text" id="projectTitle" placeholder="e.g., Luminous Flyer Design" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectImage">Upload Image File</label>
+                    <input type="file" id="projectImage" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn-submit">Publish Project</button>
+            </form>
+        </section>
+
+        <!-- Right Side: Live Project Grid Display -->
+        <section class="showcase-area">
+            <h2>Live Gallery Workspace</h2>
+            <div id="projectGrid" class="project-grid">
+                <!-- Dynamically generated projects will drop here -->
+            </div>
+        </section>
+
+    </main>
+
+    <a href="index.html" class="back-home">← Back to Portfolio Home</a>
+
+    <!-- Engine Script to Manage Uploads and Deletions -->
+    <script>
+        const projectForm = document.getElementById('projectForm');
+        const projectGrid = document.getElementById('projectGrid');
+
+        // 1. Initial execution to draw existing saved items
+        document.addEventListener('DOMContentLoaded', displayProjects);
+
+        // 2. Intercept submit action to capture form details
+        projectForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('projectTitle').value;
+            const imageFile = document.getElementById('projectImage').files[0] || document.getElementById('projectImage').files[0];
+
+            if (!imageFile) return;
+
+            // Turn raw image into an encoding text string (Base64 DataURL) for storage
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const base64Image = event.target.result;
+
+                const newProject = {
+                    id: Date.now(),
+                    title: title,
+                    image: base64Image
+                };
+
+                // Pull array, insert new project token, and save back to local space
+                let projects = JSON.parse(localStorage.getItem('myPortfolioProjects')) || [];
+                projects.push(newProject);
+                localStorage.setItem('myPortfolioProjects', JSON.stringify(projects));
+
+                // Reset form inputs & reload layout view
+                projectForm.reset();
+                displayProjects();
+            };
+
+            reader.readAsDataURL(imageFile);
+        });
+
+        // 3. Render items matching what is logged in local storage memory
+        function displayProjects() {
+            projectGrid.innerHTML = '';
+            const projects = JSON.parse(localStorage.getItem('myPortfolioProjects')) || [];
+
+            if (projects.length === 0) {
+                projectGrid.innerHTML = '<p class="no-projects">No projects loaded yet. Use the upload panel to populate your work!</p>';
+                return;
+            }
+
+            projects.forEach(project => {
+                const card = document.createElement('div');
+                card.classList.add('project-card');
+                card.innerHTML = `
+                    <img src="${project.image}" alt="${project.title}">
+                    <div class="project-details">
+                        <h3>${project.title}</h3>
+                        <button class="btn-delete" onclick="deleteProject(${project.id})">Delete</button>
+                    </div>
+                `;
+                projectGrid.appendChild(card);
+            });
+        }
+
+        // 4. Target element by unique ID token, clear from registry, rewrite state
+        function deleteProject(id) {
+            let projects = JSON.parse(localStorage.getItem('myPortfolioProjects')) || [];
+            projects = projects.filter(project => project.id !== id);
+            localStorage.setItem('myPortfolioProjects', JSON.stringify(projects));
+            displayProjects();
+        }
+    </script>
+</body>
+</html>

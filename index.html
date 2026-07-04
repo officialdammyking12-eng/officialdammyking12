@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dammy King | Portfolio</title>
+    <style>
+        /* Base Setup & Colors */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #007BFF;
+        }
+        .logo span {
+            color: #333;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .btn-cv {
+            background-color: #111;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 20px;
+        }
+
+        /* Hero Split Section */
+        .hero {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+        }
+        .hero-left {
+            flex: 1;
+            padding-right: 5%;
+            z-index: 2;
+        }
+        .hero-left h2 {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .hero-left h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-left h1 span {
+            color: #00A8FF;
+        }
+        .hero-left p {
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 450px;
+            line-height: 1.6;
+        }
+        .cta-buttons a {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        .btn-primary {
+            background-color: #00A8FF;
+            color: white;
+        }
+        .btn-secondary {
+            border: 2px solid #00A8FF;
+            color: #00A8FF;
+        }
+
+        /* The Right Side Angle Gradient Background */
+        .hero-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 1;
+        }
+        .profile-img {
+            max-height: 150%;
+            max-width: 150%;
+            object-fit: center;
+            margin-bottom: -45px;
+        }
+
+        /* Portfolio Projects Section */
+        .projects-section {
+            padding: 80px 5%;
+            background-color: #fafafa;
+        }
+        .projects-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        .project-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Settings for Mobile Devices */
+        @media (max-width: 768px) {
+            header {
+                position: relative;
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            nav a, .btn-cv {
+                margin: 0;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                padding-top: 40px;
+                min-height: auto;
+            }
+            .hero-left {
+                padding-right: 0;
+                text-align: center;
+                padding-bottom: 60px;
+            }
+            .hero-left p {
+                margin: 15px auto 30px auto;
+            }
+            .hero-right {
+                position: relative;
+                width: 100%;
+                height: 400px;
+                clip-path: none;
+                border-radius: 20px;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header>
+        <div class="logo">DK.<span>Designer</span></div>
+        <nav>
+            <a href="Index.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Service.html">Services</a>
+            <a href="Projects.html">Projects</a>
+            <a href="mailto:officialdammyking12@gmail.com" class="btn-cv">Contact Me</a>
+        </nav>
+    </header>
+
+    <!-- Main Hero Landing Split Panel -->
+    <section class="hero">
+        <div class="hero-left">
+            <h2>Hey, I Am</h2>
+            <h1>Dammy <span>King</span></h1>
+            <p>I am a creative professional specializing in graphic design, visual branding, and digital media. I am passionate about transforming ideas into compelling visual stories.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">Graphic Designer</a>
+                <a href="About.html" class="btn-secondary">About Me</a>
+            </div>
+        </div>
+        
+        <!-- Background Banner & Main Profile Image -->
+        <div class="hero-right">
+            <!-- Replace profile.png with your actual cutout picture path -->
+            <img src="profile.png" alt="Dammy King" class="profile-img">
+        </div>
+    </section>
+
+    <!-- Projects Grid Grid Section -->
+    <section class="projects-section">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <img src="my flyer Project.jpeg" alt="Flyer Design">
+                <div class="project-info">
+                    <h3>Flyer Design</h3>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="School Design.jpg" alt="School Branding">
+                <div class="project-info">
+                    <h3>School Design</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
